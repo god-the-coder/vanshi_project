@@ -1,45 +1,35 @@
-export function shortId(id) {
-  if (id == null || id === '') return '-'
-  const value = String(id)
-  return value.length > 8 ? value.slice(-8) : value
-}
 
-export function formatDate(value) {
-  if (!value) return '-'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return '-'
-  return date.toLocaleDateString()
-}
+export const shortId = (id) => {
+  if (!id) return "N/A";
+  return String(id).slice(0, 8);
+};
 
-export function formatDateTime(value) {
-  if (!value) return '-'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return '-'
-  return date.toLocaleString()
-}
+export const formatDate = (date) => {
+  if (!date) return "N/A";
+  return new Date(date).toLocaleDateString("en-IN");
+};
 
-export function formatCoords(lat, lng) {
-  if (lat == null || lng == null) return 'No location'
-  const latitude = Number(lat)
-  const longitude = Number(lng)
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return 'No location'
-  return `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`
-}
+export const formatDateTime = (date) => {
+  if (!date) return "N/A";
+  return new Date(date).toLocaleString("en-IN");
+};
 
-export function formatConfidence(value) {
-  if (value == null || value === '') return '-'
-  const number = Number(value)
-  if (!Number.isFinite(number)) return '-'
-  return `${Math.round(number <= 1 ? number * 100 : number)}%`
-}
+export const formatCoords = (lat, lng) => {
+  if (lat == null || lng == null) return "N/A";
+  return `${lat}, ${lng}`;
+};
 
-export function formatSeverity(value) {
-  if (value == null || value === '') return '-'
-  return String(value).replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase())
-}
+export const formatConfidence = (value) => {
+  if (value == null) return "N/A";
+  return `${Math.round(Number(value) * 100)}%`;
+};
 
-export function formatScore(value) {
-  if (value == null || value === '') return '-'
-  const number = Number(value)
-  return Number.isFinite(number) ? String(Math.round(number)) : '-'
-}
+export const formatSeverity = (value) => {
+  if (!value) return "N/A";
+  return String(value).toUpperCase();
+};
+
+export const formatScore = (value) => {
+  if (value == null) return "N/A";
+  return Number(value).toFixed(1);
+};
