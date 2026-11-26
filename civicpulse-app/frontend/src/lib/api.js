@@ -1,7 +1,8 @@
 // All calls to the backend go through this file.
 // In development, Vite forwards "/api/..." to the FastAPI server (see vite.config.js).
 
-const API_BASE = "/api";
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_BASE = `${API_ORIGIN}/api`;
 const TOKEN_KEY = "civicpulse_token";
 
 export const tokenStore = {

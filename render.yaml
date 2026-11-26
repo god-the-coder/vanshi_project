@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: civicpulse-frontend
+    runtime: static
+    rootDir: civicpulse-app/frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    domains:
+      - thecivicpulseai.xyz
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://civicpulseai-b09p.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

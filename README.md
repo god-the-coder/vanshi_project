@@ -65,6 +65,16 @@ npm run dev
 
 ---
 
+## 🚀 Deploy the Frontend to Render
+
+The repository includes a Render Blueprint in `render.yaml`. Create a new Blueprint from this repository to deploy the frontend at **https://thecivicpulseai.xyz**. The Blueprint uses `https://civicpulseai-b09p.onrender.com` as `VITE_API_BASE_URL`; the URL must be the backend origin without a trailing slash or `/api`. This shared setting is used by citizen and officer pages; the older `VITE_API_URL` name remains supported.
+
+The Blueprint builds `civicpulse-app/frontend` with `npm ci && npm run build`, publishes `dist`, and rewrites app routes to `index.html` so direct links and browser refreshes work. Configure the DNS records Render provides for `thecivicpulseai.xyz`; Render also redirects `www.thecivicpulseai.xyz` to the root domain.
+
+Ensure the backend allows requests from `https://thecivicpulseai.xyz` in its CORS configuration. Verify login, reporting, uploaded-photo display, tracking, and the officer dashboard after deployment.
+
+---
+
 ## 🔑 Demo Accounts
 
 All demo accounts use the standard password: **`Demo@1234`**
